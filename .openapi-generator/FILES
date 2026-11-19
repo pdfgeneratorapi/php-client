@@ -31,6 +31,7 @@ docs/Model/CreateFacturXEInvoiceRequestTemplate.md
 docs/Model/CreateFacturXEInvoiceRequestTemplateId.md
 docs/Model/CreateWorkspaceRequest.md
 docs/Model/CreateXRechnungEInvoiceRequest.md
+docs/Model/DisplayModeParam.md
 docs/Model/Document.md
 docs/Model/DocumentAction.md
 docs/Model/DocumentSignature.md
@@ -200,6 +201,7 @@ src/Model/CreateFacturXEInvoiceRequestTemplate.php
 src/Model/CreateFacturXEInvoiceRequestTemplateId.php
 src/Model/CreateWorkspaceRequest.php
 src/Model/CreateXRechnungEInvoiceRequest.php
+src/Model/DisplayModeParam.php
 src/Model/Document.php
 src/Model/DocumentAction.php
 src/Model/DocumentSignature.php
@@ -365,6 +367,7 @@ test/Model/CreateFacturXEInvoiceRequestTemplateTest.php
 test/Model/CreateFacturXEInvoiceRequestTest.php
 test/Model/CreateWorkspaceRequestTest.php
 test/Model/CreateXRechnungEInvoiceRequestTest.php
+test/Model/DisplayModeParamTest.php
 test/Model/DocumentActionTest.php
 test/Model/DocumentSignatureTest.php
 test/Model/DocumentSignaturesTest.php

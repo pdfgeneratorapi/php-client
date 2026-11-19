@@ -15,5 +15,6 @@ Name | Type | Description | Notes
 **empty_labels** | **int** | Number of label positions to leave empty at the start of the first sheet. Only applies to label templates. | [optional] [default to 0]
 **attachments** | [**\PDFGeneratorAPI\Model\AttachmentsParamInner[]**](AttachmentsParamInner.md) | Files embedded into the generated PDF as attachments. Only PDF and XML files are accepted. | [optional]
 **metadata** | [**\PDFGeneratorAPI\Model\MetadataParam**](MetadataParam.md) |  | [optional]
+**display_mode** | [**\PDFGeneratorAPI\Model\DisplayModeParam**](DisplayModeParam.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
