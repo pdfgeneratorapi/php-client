@@ -80,6 +80,7 @@ docs/Model/GetFonts200Response.md
 docs/Model/GetFormSchema200Response.md
 docs/Model/GetStatus200Response.md
 docs/Model/GetTemplateLibrary200Response.md
+docs/Model/GetTemplateLibraryItems200Response.md
 docs/Model/GetTemplateSchema200Response.md
 docs/Model/ImportFormBase64.md
 docs/Model/ImportFormRequest.md
@@ -128,6 +129,11 @@ docs/Model/KeyFieldParam.md
 docs/Model/MakeAccessibleBase64.md
 docs/Model/MakeAccessibleRequest.md
 docs/Model/MakeAccessibleUrl.md
+docs/Model/MeasureText200Response.md
+docs/Model/MeasureText200ResponseMeta.md
+docs/Model/MeasureText200ResponseResponseInner.md
+docs/Model/MeasureTextRequest.md
+docs/Model/MeasureTextRequestTextsInner.md
 docs/Model/MetadataParam.md
 docs/Model/OpenEditorRequest.md
 docs/Model/OpenEditorRequestData.md
@@ -250,6 +256,7 @@ src/Model/GetFonts200Response.php
 src/Model/GetFormSchema200Response.php
 src/Model/GetStatus200Response.php
 src/Model/GetTemplateLibrary200Response.php
+src/Model/GetTemplateLibraryItems200Response.php
 src/Model/GetTemplateSchema200Response.php
 src/Model/ImportFormBase64.php
 src/Model/ImportFormRequest.php
@@ -298,6 +305,11 @@ src/Model/KeyFieldParam.php
 src/Model/MakeAccessibleBase64.php
 src/Model/MakeAccessibleRequest.php
 src/Model/MakeAccessibleUrl.php
+src/Model/MeasureText200Response.php
+src/Model/MeasureText200ResponseMeta.php
+src/Model/MeasureText200ResponseResponseInner.php
+src/Model/MeasureTextRequest.php
+src/Model/MeasureTextRequestTextsInner.php
 src/Model/MetadataParam.php
 src/Model/ModelInterface.php
 src/Model/OpenEditorRequest.php
@@ -416,6 +428,7 @@ test/Model/GetFonts200ResponseTest.php
 test/Model/GetFormSchema200ResponseTest.php
 test/Model/GetStatus200ResponseTest.php
 test/Model/GetTemplateLibrary200ResponseTest.php
+test/Model/GetTemplateLibraryItems200ResponseTest.php
 test/Model/GetTemplateSchema200ResponseTest.php
 test/Model/ImportFormBase64Test.php
 test/Model/ImportFormRequestTest.php
@@ -464,6 +477,11 @@ test/Model/KeyFieldParamTest.php
 test/Model/MakeAccessibleBase64Test.php
 test/Model/MakeAccessibleRequestTest.php
 test/Model/MakeAccessibleUrlTest.php
+test/Model/MeasureText200ResponseMetaTest.php
+test/Model/MeasureText200ResponseResponseInnerTest.php
+test/Model/MeasureText200ResponseTest.php
+test/Model/MeasureTextRequestTest.php
+test/Model/MeasureTextRequestTextsInnerTest.php
 test/Model/MetadataParamTest.php
 test/Model/OpenEditorRequestDataTest.php
 test/Model/OpenEditorRequestTest.php

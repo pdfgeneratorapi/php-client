@@ -74,7 +74,7 @@ void (empty response body)
 ## `getTemplateVersion()`
 
 ```php
-getTemplateVersion($template_id, $template_version): \PDFGeneratorAPI\Model\InlineObject18
+getTemplateVersion($template_id, $template_version, $images): \PDFGeneratorAPI\Model\InlineObject18
 ```
 
 Get template version
@@ -100,9 +100,10 @@ $apiInstance = new PDFGeneratorAPI\Api\TemplateVersionsApi(
 );
 $template_id = 19375; // int | Template unique identifier
 $template_version = 56; // int | Unique ID of the template version.
+$images = 'include'; // string | `omit` replaces every file embedded in the definition with a short marker naming its type and size, such as `[omitted: image/png, 48 KB]`: an image given as a data URI (a component's `value`, a page's `backgroundImage`, an entry of `resources`) and the `backgroundPdf`. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. `include`, the default, returns the definition whole.
 
 try {
-    $result = $apiInstance->getTemplateVersion($template_id, $template_version);
+    $result = $apiInstance->getTemplateVersion($template_id, $template_version, $images);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TemplateVersionsApi->getTemplateVersion: ', $e->getMessage(), PHP_EOL;
@@ -115,6 +116,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **template_id** | **int**| Template unique identifier | |
 | **template_version** | **int**| Unique ID of the template version. | |
+| **images** | **string**| &#x60;omit&#x60; replaces every file embedded in the definition with a short marker naming its type and size, such as &#x60;[omitted: image/png, 48 KB]&#x60;: an image given as a data URI (a component&#39;s &#x60;value&#x60;, a page&#39;s &#x60;backgroundImage&#x60;, an entry of &#x60;resources&#x60;) and the &#x60;backgroundPdf&#x60;. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. &#x60;include&#x60;, the default, returns the definition whole. | [optional] [default to &#39;include&#39;] |
 
 ### Return type
 

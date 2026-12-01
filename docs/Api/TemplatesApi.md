@@ -12,6 +12,7 @@ All URIs are relative to https://us1.pdfgeneratorapi.com/api/v4, except if the o
 | [**getTemplateSchema()**](TemplatesApi.md#getTemplateSchema) | **GET** /templates/schema | Get schema |
 | [**getTemplates()**](TemplatesApi.md#getTemplates) | **GET** /templates | Get templates |
 | [**importTemplate()**](TemplatesApi.md#importTemplate) | **POST** /templates/import | Import template |
+| [**measureText()**](TemplatesApi.md#measureText) | **POST** /templates/measure-text | Measure text |
 | [**openEditor()**](TemplatesApi.md#openEditor) | **POST** /templates/{templateId}/editor | Open editor |
 | [**updateTemplate()**](TemplatesApi.md#updateTemplate) | **PUT** /templates/{templateId} | Update template |
 | [**validateTemplate()**](TemplatesApi.md#validateTemplate) | **POST** /templates/validate | Validate template |
@@ -201,7 +202,7 @@ void (empty response body)
 ## `getTemplate()`
 
 ```php
-getTemplate($template_id): \PDFGeneratorAPI\Model\InlineObject18
+getTemplate($template_id, $images): \PDFGeneratorAPI\Model\InlineObject18
 ```
 
 Get template
@@ -226,9 +227,10 @@ $apiInstance = new PDFGeneratorAPI\Api\TemplatesApi(
     $config
 );
 $template_id = 19375; // int | Template unique identifier
+$images = 'include'; // string | `omit` replaces every file embedded in the definition with a short marker naming its type and size, such as `[omitted: image/png, 48 KB]`: an image given as a data URI (a component's `value`, a page's `backgroundImage`, an entry of `resources`) and the `backgroundPdf`. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. `include`, the default, returns the definition whole.
 
 try {
-    $result = $apiInstance->getTemplate($template_id);
+    $result = $apiInstance->getTemplate($template_id, $images);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TemplatesApi->getTemplate: ', $e->getMessage(), PHP_EOL;
@@ -240,6 +242,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **template_id** | **int**| Template unique identifier | |
+| **images** | **string**| &#x60;omit&#x60; replaces every file embedded in the definition with a short marker naming its type and size, such as &#x60;[omitted: image/png, 48 KB]&#x60;: an image given as a data URI (a component&#39;s &#x60;value&#x60;, a page&#39;s &#x60;backgroundImage&#x60;, an entry of &#x60;resources&#x60;) and the &#x60;backgroundPdf&#x60;. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. &#x60;include&#x60;, the default, returns the definition whole. | [optional] [default to &#39;include&#39;] |
 
 ### Return type
 
@@ -491,6 +494,66 @@ try {
 ### Return type
 
 [**\PDFGeneratorAPI\Model\InlineObject18**](../Model/InlineObject18.md)
+
+### Authorization
+
+[JSONWebTokenAuth](../../README.md#JSONWebTokenAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `measureText()`
+
+```php
+measureText($measure_text_request): \PDFGeneratorAPI\Model\MeasureText200Response
+```
+
+Measure text
+
+Lays out up to 20 texts the way a template's text components draw them and returns, for each, its width on one line, the lines it breaks into at the given width and its height, so a text box can be sized before the template is rendered. Font sizes are in pixels; widths and heights are in `unit`. A text is measured as given: `{placeholders}` are not filled in. A text containing HTML is measured for its height only, the height the template's layout gives it; its `width`, `lines` and `line_count` are `null`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: JSONWebTokenAuth
+$config = PDFGeneratorAPI\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new PDFGeneratorAPI\Api\TemplatesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$measure_text_request = new \PDFGeneratorAPI\Model\MeasureTextRequest(); // \PDFGeneratorAPI\Model\MeasureTextRequest
+
+try {
+    $result = $apiInstance->measureText($measure_text_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TemplatesApi->measureText: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **measure_text_request** | [**\PDFGeneratorAPI\Model\MeasureTextRequest**](../Model/MeasureTextRequest.md)|  | |
+
+### Return type
+
+[**\PDFGeneratorAPI\Model\MeasureText200Response**](../Model/MeasureText200Response.md)
 
 ### Authorization
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**content_url** | **string** | URL to an image |
+**content_url** | **string** | URL to a PNG, JPEG, WebP or AVIF image |
 **position** | [**\PDFGeneratorAPI\Model\WatermarkPosition**](WatermarkPosition.md) |  | [optional]
 **rotation** | **int** | Watermark rotation | [optional] [default to 0]
 **scale** | **float** | Watermark image scale | [optional] [default to 1]
